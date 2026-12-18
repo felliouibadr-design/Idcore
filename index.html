@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081321"><title>IDCORE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#081321;--panel:#10233b;--cyan:#35bdf2;--white:#eef7ff;--muted:#9bb2ca}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px system-ui,sans-serif}
+header{padding:20px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #29445f}
+.logo{width:42px;height:42px;border:2px solid var(--cyan);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900}
+.brand{font-weight:900;letter-spacing:3px;font-size:21px}.tag{font-size:10px;color:var(--muted);letter-spacing:1px}
+main{max-width:650px;margin:auto;padding:18px 16px 90px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px}
+h1{font-size:28px;margin:8px 0}p{color:var(--muted);line-height:1.5}.card{background:linear-gradient(145deg,#132c49,#0e2036);border:1px solid #29445f;border-radius:18px;padding:18px;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:10px;color:var(--cyan);border:1px solid #277da4;border-radius:30px;padding:5px 9px}
+.id{font-size:25px;font-weight:850;letter-spacing:2px;margin:10px 0}.small{font-size:12px;color:var(--muted)}
+button{background:var(--cyan);color:#061321;border:0;border-radius:11px;padding:12px 15px;font-weight:800;margin:5px 5px 0 0}
+button.alt{background:#1a3857;color:white;border:1px solid #31516f}
+.page{display:none}.page.active{display:block}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#081321;border-top:1px solid #29445f;padding:8px 2px}nav button{background:transparent;color:var(--muted);font-size:11px;padding:9px 5px}nav button.active{color:var(--cyan)}
+input{width:100%;padding:12px;background:#091a2c;color:white;border:1px solid #29445f;border-radius:10px;margin:8px 0}
+.code{text-align:center;font-size:38px;letter-spacing:8px;font-weight:900;margin:18px}
+.notice{background:#342a1b;color:#f3d9a4;padding:12px;border-radius:9px;font-size:12px;line-height:1.5}
+.qr{height:130px;width:130px;background:#fff;color:#10233b;display:grid;place-items:center;text-align:center;margin:16px auto;border-radius:8px;font-weight:900}
+</style></head><body>
+<header><div class="logo">IC</div><div><div class="brand">IDCORE</div><div class="tag">IDENTITY • SECURITY • TRUST</div></div></header>
+<main>
+<div class="eyebrow">YOUR IDENTITY. YOUR SECURITY. YOUR CORE.</div>
+<h1>Welcome to IDCORE</h1><p>A prototype for a secure, user-controlled digital identity.</p>
+<section id="home" class="page active">
+<div class="card"><div class="row"><b>Your IDCORE identity</b><span class="pill">DEMO</span></div><div class="small">Prototype identification number</div><div class="id" id="homeId"></div><p class="small">Locally generated demonstration ID. Not an official identity credential.</p><button onclick="show('identity')">View my ID</button><button class="alt" onclick="show('security')">Security</button></div>
+<div class="card"><div class="row"><b>Rotating security code</b><span class="pill">20 MINUTES</span></div><div class="code" id="code">------</div><p class="small">Demo code only; not verified by a server or accepted by external services.</p></div>
+<div class="card"><b>Emergency assistance</b><p class="small">Emergency services are not connected in this prototype.</p><button class="alt" onclick="show('emergency')">Open emergency centre</button></div>
+</section>
+<section id="identity" class="page"><div class="card"><div class="row"><b>My digital identity</b><span class="pill">DEMO ONLY</span></div><div class="qr">IDCORE<br>QR PREVIEW</div><label class="small">Display name (use a fictional name)</label><input id="displayName" placeholder="Your display name" maxlength="40"><div class="small">Your prototype ID</div><div class="id" id="identityId"></div><div class="notice">This is not a government ID. Do not enter sensitive personal information.</div></div></section>
+<section id="security" class="page"><div class="card"><b>Security centre</b><p>Biometric/passkey demonstration can be added after hosting this prototype on a secure HTTPS address.</p><div class="notice">This starter does not collect fingerprints. Device biometrics must be handled by the operating system through secure authentication standards.</div></div></section>
+<section id="emergency" class="page"><div class="card"><b>Emergency centre</b><p>Future feature: user-initiated emergency assistance and carefully controlled last-known-location sharing.</p><div class="notice">This prototype cannot call emergency services or transmit your location. In a real emergency, use your phone's emergency calling feature.</div></div></section>
+</main>
+<nav><button class="active" onclick="show('home',this)">Home</button><button onclick="show('identity',this)">My ID</button><button onclick="show('security',this)">Security</button><button onclick="show('emergency',this)">Emergency</button></nav>
+<script>
+const id='IC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+document.getElementById('homeId').textContent=id;document.getElementById('identityId').textContent=id;
+function show(page,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function updateCode(){let slot=Math.floor(Date.now()/1200000);let s=(id+slot).split('').reduce((a,c)=>a+c.charCodeAt(0),0);let n=(s*9301+49297)%233280;document.getElementById('code').textContent=String(n%1000000).padStart(6,'0')}
+updateCode();setInterval(updateCode,1000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
